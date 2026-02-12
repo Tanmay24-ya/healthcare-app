@@ -1,30 +1,124 @@
-# NaoTranslate: AI-Powered Doctor-Patient Translation Bridge
+🏥 Healthcare Translation & Clinical Summary App
+🔍 Project Overview
 
-## Overview
-NaoTranslate is a real-time healthcare communication tool designed to bridge language barriers between doctors and patients. It features real-time text/audio translation, persistent history, search, and AI-generated medical summaries (SOAP notes).
+This project is a healthcare-focused communication platform designed to bridge language gaps between doctors and patients.
 
-## 🚀 Live Demo
-[Insert your Vercel deployment link here]
+The application enables real-time translation of medical conversations and generates structured clinical summaries to assist in documentation and follow-up.
 
-## 🛠 Tech Stack
-- **Framework**: Next.js 14 (App Router)
-- **Styling**: Tailwind CSS + Lucide React
-- **Backend**: Next.js API Routes (Serverless)
-- **Database**: Firebase Firestore (Real-time syncing)
-- **Storage**: Firebase Storage (Audio blobs)
-- **AI Integration**: Google Gemini Pro (Translation & Medical Summarization)
+The goal was to build a reliable, production-ready solution that demonstrates AI integration, clean architecture, and thoughtful system design.
 
-## ✨ Features
-1. **Role-Based Interface**: Distinct UIs for Doctors and Patients.
-2. **Real-Time Translation**: Powered by Gemini LLM for high medical accuracy.
-3. **Audio Support**: Record voice messages directly in chat; uploaded to cloud storage.
-4. **Intelligent Summarization**: Generates SOAP-style notes highlighting symptoms and action plans.
-5. **Contextual Search**: Filter conversation history instantly.
+✨ Features Implemented
+✅ Real-Time Medical Translation
 
-## 🤖 AI Decisions
-- **Why Gemini?**: Chosen for its superior context window and cost-effectiveness for real-time applications compared to GPT-4.
-- **Prompt Engineering**: Specifically tuned to strip conversational fluff and retain medical terminology during translation.
+Translates doctor–patient messages
 
-## ⚠️ Known Limitations (12h Hackathon Scope)
-- Audio-to-Text (ASR) is currently simulated or relies on user description; full integration would use Whisper API.
-- Auth is anonymous for speed; production would use Firebase Auth.
+Maintains medical terminology accuracy
+
+Supports multilingual conversations
+
+✅ Structured Clinical Summary
+
+Extracts:
+
+Symptoms
+
+Diagnoses
+
+Medications
+
+Follow-up instructions
+
+Returns structured JSON format for safe clinical usage
+
+✅ Conversation Management
+
+Stores message history
+
+Role-based communication (Doctor / Patient)
+
+✅ Audio Transcription (Experimental)
+
+Accepts audio input
+
+Transcribes medical speech into text
+
+✅ Live Deployment
+
+Fully deployed on Vercel
+
+Accessible via public URL
+
+🛠 Tech Stack
+Frontend
+
+Next.js (App Router)
+
+React
+
+Tailwind CSS
+
+Backend
+
+Node.js
+
+API Routes (Next.js server functions)
+
+Database
+
+MongoDB (Mongoose schemas)
+
+AI Integration
+
+Google Gemini API (Generative Language API)
+
+Rule-based NLP fallback for deterministic summaries
+
+🤖 AI & LLM Integration Decisions
+
+Used Gemini for:
+
+Medical translation
+
+Clinical summary generation
+
+Implemented deterministic rule-based summary fallback to:
+
+Ensure stability
+
+Avoid AI hallucinations
+
+Maintain reliability in healthcare context
+
+This hybrid approach prioritizes safety and performance.
+
+⚖️ Trade-offs & Limitations
+
+Gemini API requires proper cloud configuration and billing.
+
+AI-generated summaries may vary slightly in structure.
+
+Audio transcription accuracy depends on input quality.
+
+No authentication layer implemented (kept scope focused on communication core).
+
+🧠 Problem-Solving Approach
+
+The focus was on:
+
+Reliability over complexity
+
+Clear separation of translation and summarization logic
+
+Safe JSON structured outputs
+
+Clean, modular architecture
+
+Instead of relying solely on AI, a fallback system was introduced to ensure deterministic outputs in medical contexts.
+
+🚀 Live Application
+
+👉 https://healthcare-app-sepia.vercel.app/
+
+📂 GitHub Repository
+
+👉 https://github.com/Tanmay24-ya/healthcare-app
